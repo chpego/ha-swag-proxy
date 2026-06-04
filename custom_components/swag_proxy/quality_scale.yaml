@@ -1,0 +1,242 @@
+rules:
+
+  # ── 🥉 Bronze ────────────────────────────────────────────────────────────────
+
+  action-setup:
+    status: exempt
+    comment: This integration does not register any service actions.
+
+  appropriate-polling:
+    status: done
+    comment: >
+      Configurable scan_interval (default 30 s, min 5 s) passed directly to
+      DataUpdateCoordinator.update_interval.
+
+  brands:
+    status: exempt
+    comment: Custom integration, not submitted to HA core; no brand assets required.
+
+  common-modules:
+    status: done
+    comment: >
+      exceptions.py centralises all typed exceptions.
+      models.py holds all shared dataclasses (ProxyConf, CoordinatorData, ConfDirectory).
+
+  config-flow-test-coverage:
+    status: todo
+    comment: Pytest tests for config_flow pending (test/ directory not yet included).
+
+  config-flow:
+    status: done
+    comment: Two-step UI flow (SSH → SWAG settings) with live validation at each step.
+
+  dependency-transparency:
+    status: done
+    comment: paramiko>=3.0.0 declared in manifest.json requirements.
+
+  docs-actions:
+    status: exempt
+    comment: No custom service actions are registered.
+
+  docs-high-level-description:
+    status: done
+    comment: README.md includes a high-level description of SWAG and the integration purpose.
+
+  docs-installation-instructions:
+    status: done
+    comment: README.md has step-by-step SSH setup, HACS and manual installation instructions.
+
+  docs-removal-instructions:
+    status: done
+    comment: README.md documents how to remove the integration and revoke SSH access.
+
+  entity-event-setup:
+    status: done
+    comment: >
+      Coordinator listener registered via config_entry.async_on_unload in async_setup_entry.
+      No direct event subscriptions needed.
+
+  entity-unique-id:
+    status: done
+    comment: >
+      Unique ID = DOMAIN + entry_id + conf.entity_unique_id_suffix.
+      Stable across restarts and host renames.
+
+  has-entity-name:
+    status: done
+    comment: _attr_has_entity_name = True on SWAGConfSwitch.
+
+  runtime-data:
+    status: done
+    comment: Coordinator stored exclusively in config_entry.runtime_data.
+
+  test-before-configure:
+    status: done
+    comment: SSH connection tested live in both config_flow steps (_validate_ssh, _validate_swag).
+
+  test-before-setup:
+    status: done
+    comment: >
+      async_setup_entry opens SSH and calls coordinator.async_config_entry_first_refresh()
+      before completing. Raises ConfigEntryNotReady or ConfigEntryAuthFailed on failure.
+
+  unique-config-entry:
+    status: done
+    comment: >
+      async_set_unique_id(host:port) + _abort_if_unique_id_configured() prevents duplicate
+      entries for the same SWAG host.
+
+  # ── 🥈 Silver ────────────────────────────────────────────────────────────────
+
+  action-exceptions:
+    status: done
+    comment: >
+      enable_conf / disable_conf raise typed SWAGError subclasses.
+      Coordinator wraps them in UpdateFailed.
+
+  config-entry-unloading:
+    status: done
+    comment: async_unload_entry unloads platforms and disconnects SSH.
+
+  docs-configuration-parameters:
+    status: done
+    comment: README.md documents all config fields with examples.
+
+  docs-installation-parameters:
+    status: done
+    comment: README.md documents all installation prerequisites (SSH access, Docker group).
+
+  entity-unavailable:
+    status: done
+    comment: >
+      SWAGConfSwitch.available returns False when ssh_available is False or the conf
+      key is no longer present in coordinator data.
+
+  integration-owner:
+    status: exempt
+    comment: Custom integration maintained by the end user; no formal HA core owner.
+
+  log-when-unavailable:
+    status: done
+    comment: >
+      SWAGSSHClient._was_unavailable flag ensures the "host unavailable" warning is logged
+      once on failure and once on recovery, not on every poll.
+
+  parallel-updates:
+    status: done
+    comment: PARALLEL_UPDATES = 1 in switch.py serialises SSH write operations.
+
+  reauthentication-flow:
+    status: done
+    comment: >
+      ConfigEntryAuthFailed raised in async_setup_entry triggers HA reauth UI.
+      async_step_reauth / async_step_reauth_confirm implemented in config_flow.py.
+
+  test-coverage:
+    status: todo
+    comment: Full pytest test suite pending.
+
+  # ── 🥇 Gold ──────────────────────────────────────────────────────────────────
+
+  devices:
+    status: done
+    comment: All switch entities are grouped under a single DeviceInfo for the SWAG host.
+
+  diagnostics:
+    status: done
+    comment: diagnostics.py provides async_get_config_entry_diagnostics with redacted sensitive data.
+
+  discovery-update-info:
+    status: exempt
+    comment: SWAG is a manually configured service; no mDNS/SSDP discovery applicable.
+
+  discovery:
+    status: exempt
+    comment: SWAG does not broadcast its presence on the network.
+
+  docs-data-update:
+    status: done
+    comment: README.md explains the polling mechanism and SWAG_AUTORELOAD context.
+
+  docs-examples:
+    status: done
+    comment: README.md includes automation examples for scheduling proxy toggling.
+
+  docs-known-limitations:
+    status: done
+    comment: README.md documents .conf.sample exclusion, nginx -t pre-check, and SSH constraints.
+
+  docs-supported-devices:
+    status: done
+    comment: README.md documents that only LinuxServer.io SWAG is supported.
+
+  docs-supported-functions:
+    status: done
+    comment: README.md lists all entities, their states, and extra attributes.
+
+  docs-troubleshooting:
+    status: done
+    comment: README.md has a troubleshooting section covering common SSH and nginx errors.
+
+  docs-use-cases:
+    status: done
+    comment: README.md describes scheduling, conditional access, and automation use cases.
+
+  dynamic-devices:
+    status: done
+    comment: >
+      Coordinator listener in async_setup_entry adds new switch entities at runtime
+      when new .conf / .conf.disabled files appear in the scanned directories.
+
+  entity-category:
+    status: done
+    comment: Switches are primary user controls; no EntityCategory set (correct per HA guidelines).
+
+  entity-device-class:
+    status: exempt
+    comment: No standard SwitchDeviceClass fits a nginx conf toggle.
+
+  entity-disabled-by-default:
+    status: exempt
+    comment: All discovered conf files are relevant user controls; none should be hidden by default.
+
+  entity-translations:
+    status: done
+    comment: _attr_translation_key set to 'proxy_conf' or 'site_conf' in switch.py.
+
+  exception-translations:
+    status: todo
+    comment: Exception message strings not yet added to strings.json exceptions block.
+
+  icon-translations:
+    status: todo
+    comment: icons.json not yet implemented; icons currently set via _attr_icon in code.
+
+  reconfiguration-flow:
+    status: done
+    comment: async_step_reconfigure in config_flow.py allows updating paths and container name.
+
+  repair-issues:
+    status: todo
+    comment: Repair flow for persistent nginx config errors not yet implemented.
+
+  stale-devices:
+    status: done
+    comment: >
+      Conf files removed from disk are no longer present in coordinator.data.confs,
+      causing their switch entity to become unavailable. Full stale device removal
+      (DeviceRegistry cleanup) not yet implemented.
+
+  # ── 🏆 Platinum ──────────────────────────────────────────────────────────────
+
+  async-dependency:
+    status: exempt
+    comment: paramiko is synchronous; all blocking calls are wrapped in async_add_executor_job.
+
+  inject-websession:
+    status: exempt
+    comment: Integration uses SSH, not HTTP; no web session is involved.
+
+  strict-typing:
+    status: todo
+    comment: Full mypy strict mode and py.typed marker not yet applied.

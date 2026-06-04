@@ -1,0 +1,100 @@
+{
+  "title": "SWAG Proxy Manager",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connexion SSH",
+        "description": "Renseignez les informations SSH pour accéder au serveur hébergeant le conteneur Docker SWAG.",
+        "data": {
+          "ssh_host": "Hôte / Adresse IP SSH",
+          "ssh_port": "Port SSH",
+          "ssh_user": "Nom d'utilisateur SSH",
+          "auth_method": "Méthode d'authentification",
+          "ssh_password": "Mot de passe SSH",
+          "ssh_key_path": "Chemin vers la clé privée SSH"
+        },
+        "data_description": {
+          "auth_method": "Choisissez 'password' ou 'key'.",
+          "ssh_key_path": "Chemin absolu sur l'hôte HA, ex : /config/.ssh/id_rsa"
+        }
+      },
+      "swag": {
+        "title": "Paramètres SWAG",
+        "description": "Configurez les chemins vers les répertoires nginx SWAG et le nom du conteneur Docker.",
+        "data": {
+          "proxy_confs_path": "Chemin vers le répertoire proxy-confs (sur l'hôte distant)",
+          "site_confs_path": "Chemin vers le répertoire site-confs (sur l'hôte distant)",
+          "container_name": "Nom du conteneur Docker SWAG",
+          "scan_interval": "Intervalle de scan (secondes)"
+        },
+        "data_description": {
+          "proxy_confs_path": "ex : /opt/swag/config/nginx/proxy-confs",
+          "site_confs_path": "ex : /opt/swag/config/nginx/site-confs",
+          "container_name": "Le nom du conteneur Docker, ex : swag",
+          "scan_interval": "Fréquence d'interrogation des répertoires (min 5 s)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Ré-authentification à l'hôte SWAG",
+        "description": "L'authentification à {host} a échoué. Veuillez mettre à jour vos identifiants.",
+        "data": {
+          "auth_method": "Méthode d'authentification",
+          "ssh_password": "Mot de passe SSH",
+          "ssh_key_path": "Chemin vers la clé privée SSH"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigurer SWAG Proxy Manager",
+        "description": "Modifiez les chemins des répertoires SWAG, le nom du conteneur ou l'intervalle de scan.",
+        "data": {
+          "proxy_confs_path": "Chemin vers le répertoire proxy-confs",
+          "site_confs_path": "Chemin vers le répertoire site-confs",
+          "container_name": "Nom du conteneur Docker SWAG",
+          "scan_interval": "Intervalle de scan (secondes)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossible de se connecter à l'hôte SSH. Vérifiez l'adresse, le port et le pare-feu.",
+      "invalid_auth": "Échec de l'authentification. Vérifiez l'identifiant, le mot de passe ou la clé.",
+      "invalid_path": "Le répertoire n'existe pas sur l'hôte distant.",
+      "container_not_found": "Le conteneur Docker ne tourne pas ou le nom est incorrect.",
+      "password_required": "Un mot de passe est requis avec l'authentification par mot de passe.",
+      "key_path_required": "Un chemin de clé est requis avec l'authentification par clé.",
+      "unknown": "Erreur inattendue. Consultez les journaux Home Assistant."
+    },
+    "abort": {
+      "already_configured": "Cet hôte SWAG est déjà configuré.",
+      "reauth_successful": "Ré-authentification réussie.",
+      "reconfigure_successful": "Reconfiguration réussie."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options SWAG",
+        "data": {
+          "scan_interval": "Intervalle de scan (secondes)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "proxy_conf": {
+        "name": "{base_name}",
+        "state": {
+          "on": "Actif",
+          "off": "Désactivé"
+        }
+      },
+      "site_conf": {
+        "name": "{base_name}",
+        "state": {
+          "on": "Actif",
+          "off": "Désactivé"
+        }
+      }
+    }
+  }
+}

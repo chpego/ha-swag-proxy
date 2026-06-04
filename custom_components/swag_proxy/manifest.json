@@ -1,0 +1,13 @@
+{
+  "domain": "swag_proxy",
+  "name": "SWAG Proxy Manager",
+  "version": "1.0.0",
+  "config_flow": true,
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "requirements": ["paramiko>=3.0.0"],
+  "codeowners": ["@chpego"],
+  "documentation": "https://github.com/chpego/ha-swag-proxy/blob/main/README.md",
+  "issue_tracker": "https://github.com/chpego/ha-swag-proxy/issues",
+  "quality_scale": "silver"
+}

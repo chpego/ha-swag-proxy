@@ -1,0 +1,8 @@
+{
+  "name": "SWAG Proxy Manager",
+  "content_in_root": false,
+  "zip_release": false,
+  "hide_default_branch": false,
+  "homeassistant": "2024.1.0",
+  "hacs": "1.32.0"
+}

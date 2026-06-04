@@ -1,0 +1,100 @@
+{
+  "title": "SWAG Proxy Manager",
+  "config": {
+    "step": {
+      "user": {
+        "title": "SSH Connection",
+        "description": "Enter the SSH credentials for the host running your SWAG Docker container.",
+        "data": {
+          "ssh_host": "SSH Host / IP Address",
+          "ssh_port": "SSH Port",
+          "ssh_user": "SSH Username",
+          "auth_method": "Authentication Method",
+          "ssh_password": "SSH Password",
+          "ssh_key_path": "Path to SSH Private Key"
+        },
+        "data_description": {
+          "auth_method": "Choose 'password' or 'key'.",
+          "ssh_key_path": "Absolute path on the HA host, e.g. /config/.ssh/id_rsa"
+        }
+      },
+      "swag": {
+        "title": "SWAG Settings",
+        "description": "Configure the paths to the SWAG nginx directories and the Docker container name.",
+        "data": {
+          "proxy_confs_path": "Path to proxy-confs directory (on the remote host)",
+          "site_confs_path": "Path to site-confs directory (on the remote host)",
+          "container_name": "SWAG Docker container name",
+          "scan_interval": "Scan interval (seconds)"
+        },
+        "data_description": {
+          "proxy_confs_path": "e.g. /opt/swag/config/nginx/proxy-confs",
+          "site_confs_path": "e.g. /opt/swag/config/nginx/site-confs",
+          "container_name": "The Docker container name, e.g. swag",
+          "scan_interval": "How often HA polls the directories (min 5 s)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate with SWAG host",
+        "description": "Authentication to {host} failed. Please update your credentials.",
+        "data": {
+          "auth_method": "Authentication Method",
+          "ssh_password": "SSH Password",
+          "ssh_key_path": "Path to SSH Private Key"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure SWAG Proxy Manager",
+        "description": "Update the SWAG directory paths, container name or scan interval.",
+        "data": {
+          "proxy_confs_path": "Path to proxy-confs directory",
+          "site_confs_path": "Path to site-confs directory",
+          "container_name": "SWAG Docker container name",
+          "scan_interval": "Scan interval (seconds)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to the SSH host. Check host, port and firewall.",
+      "invalid_auth": "Authentication failed. Check username, password or key.",
+      "invalid_path": "The directory path does not exist on the remote host.",
+      "container_not_found": "The Docker container is not running or the name is wrong.",
+      "password_required": "A password is required when using password authentication.",
+      "key_path_required": "A key file path is required when using key authentication.",
+      "unknown": "Unexpected error. Check the Home Assistant logs."
+    },
+    "abort": {
+      "already_configured": "This SWAG host is already configured.",
+      "reauth_successful": "Re-authentication was successful.",
+      "reconfigure_successful": "Reconfiguration was successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SWAG Options",
+        "data": {
+          "scan_interval": "Scan interval (seconds)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "proxy_conf": {
+        "name": "{base_name}",
+        "state": {
+          "on": "Active",
+          "off": "Disabled"
+        }
+      },
+      "site_conf": {
+        "name": "{base_name}",
+        "state": {
+          "on": "Active",
+          "off": "Disabled"
+        }
+      }
+    }
+  }
+}

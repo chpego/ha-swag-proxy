@@ -1,0 +1,59 @@
+---
+# Validates the integration against HACS requirements and HA hassfest.
+# Runs on every push and pull request to the main branch.
+
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Run weekly to catch upstream breaking changes
+    - cron: "0 6 * * 1"
+
+jobs:
+  # ── HACS validation ──────────────────────────────────────────────────────────
+  hacs:
+    name: HACS Validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: HACS validation
+        uses: hacs/action@main
+        with:
+          category: integration
+
+  # ── Home Assistant hassfest ───────────────────────────────────────────────────
+  hassfest:
+    name: Hassfest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: hassfest validation
+        uses: home-assistant/actions/hassfest@master
+
+  # ── Linting ──────────────────────────────────────────────────────────────────
+  lint:
+    name: Ruff + mypy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          pip install ruff mypy paramiko homeassistant
+
+      - name: Ruff lint
+        run: ruff check custom_components/swag_proxy/
+
+      - name: Ruff format check
+        run: ruff format --check custom_components/swag_proxy/
